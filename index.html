@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鹈鹕骑自行车 · SVG 动画</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3f7fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+
+    .card {
+      width: min(960px, 100%);
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.10);
+      overflow: hidden;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 20px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    button:hover { background: var(--blue-dark); }
+    button:active { transform: translateY(1px); }
+
+    .speed {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    input[type="range"] {
+      width: 130px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .stage {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #eaf7ff;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    footer {
+      padding: 14px 24px 18px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid #e2e8f0;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 11px;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header>
+      <div>
+        <h1>鹈鹕骑自行车</h1>
+        <p class="subtitle">纯 SVG 绘制 · 车轮、曲柄、腿部与云层同步动画</p>
+      </div>
+      <div class="controls">
+        <button id="toggleBtn" type="button" aria-pressed="false">暂停骑行</button>
+        <label class="speed" for="speedRange">
+          速度
+          <input id="speedRange" type="range" min="0.2" max="2.5" step="0.1" value="1" />
+          <span id="speedValue">1.0×</span>
+        </label>
+      </div>
+    </header>
+
+    <svg id="scene" class="stage" viewBox="0 0 900 500" role="img" aria-label="一只鹈鹕骑着自行车前进的二维动画">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#bfe3ff" />
+          <stop offset="100%" stop-color="#eaf7ff" />
+        </linearGradient>
+        <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#64748b" />
+          <stop offset="100%" stop-color="#475569" />
+        </linearGradient>
+        <radialGradient id="sunGlow">
+          <stop offset="0%" stop-color="#ffd66b" stop-opacity="0.65" />
+          <stop offset="100%" stop-color="#ffd66b" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- 背景 -->
+      <rect width="900" height="500" fill="url(#sky)" />
+      <circle cx="770" cy="86" r="72" fill="url(#sunGlow)" />
+      <circle cx="770" cy="86" r="40" fill="#ffd66b" />
+
+      <g fill="#ffffff" opacity="0.92">
+        <g id="cloud1" transform="translate(180 80)">
+          <ellipse cx="0" cy="18" rx="44" ry="18" />
+          <ellipse cx="30" cy="7" rx="31" ry="23" />
+          <ellipse cx="-28" cy="10" rx="27" ry="18" />
+        </g>
+        <g id="cloud2" transform="translate(620 124)">
+          <ellipse cx="0" cy="14" rx="36" ry="15" />
+          <ellipse cx="24" cy="4" rx="26" ry="19" />
+          <ellipse cx="-22" cy="7" rx="22" ry="15" />
+        </g>
+      </g>
+
+      <path d="M0 330 Q120 252 240 315 T480 305 T720 320 T900 290 L900 500 L0 500 Z" fill="#d9efd6" />
+      <path d="M0 362 Q180 302 360 356 T720 350 T900 332 L900 500 L0 500 Z" fill="#bfe3b5" />
+
+      <rect x="0" y="398" width="900" height="102" fill="url(#road)" />
+      <line x1="0" y1="400" x2="900" y2="400" stroke="#94a3b8" stroke-width="4" />
+      <g id="roadDash" stroke="#ffffff" stroke-width="6" stroke-dasharray="36 30" opacity="0.88">
+        <line x1="0" y1="450" x2="900" y2="450" />
+      </g>
+
+      <ellipse cx="452" cy="405" rx="215" ry="11" fill="#0f172a" opacity="0.13" />
+
+      <!-- 自行车 -->
+      <g id="bicycle">
+        <g id="wheelBack">
+          <circle cx="310" cy="348" r="52" fill="none" stroke="#1f2937" stroke-width="8" />
+          <circle cx="310" cy="348" r="44" fill="none" stroke="#cbd5e1" stroke-width="2" />
+          <g stroke="#94a3b8" stroke-width="2">
+            <line x1="310" y1="348" x2="354" y2="348" />
+            <line x1="310" y1="348" x2="341" y2="379" />
+            <line x1="310" y1="348" x2="310" y2="392" />
+            <line x1="310" y1="348" x2="279" y2="379" />
+            <line x1="310" y1="348" x2="266" y2="348" />
+            <line x1="310" y1="348" x2="279" y2="317" />
+            <line x1="310" y1="348" x2="310" y2="304" />
+            <line x1="310" y1="348" x2="341" y2="317" />
+          </g>
+          <circle cx="310" cy="348" r="7" fill="#475569" />
+        </g>
+
+        <g id="wheelFront">
+          <circle cx="590" cy="348" r="52" fill="none" stroke="#1f2937" stroke-width="8" />
+          <circle cx="590" cy="348" r="44" fill="none" stroke="#cbd5e1" stroke-width="2" />
+          <g stroke="#94a3b8" stroke-width="2">
+            <line x1="590" y1="348" x2="634" y2="348" />
+            <line x1="590" y1="348" x2="621" y2="379" />
+            <line x1="590" y1="348" x2="590" y2="392" />
+            <line x1="590" y1="348" x2="559" y2="379" />
+            <line x1="590" y1="348" x2="546" y2="348" />
+            <line x1="590" y1="348" x2="559" y2="317" />
+            <line x1="590" y1="348" x2="590" y2="304" />
+            <line x1="590" y1="348" x2="621" y2="317" />
+          </g>
+          <circle cx="590" cy="348" r="7" fill="#475569" />
+        </g>
+
+        <g stroke="#2563eb" stroke-width="9" stroke-linecap="round" fill="none">
+          <line x1="310" y1="348" x2="430" y2="340" />
+          <line x1="310" y1="348" x2="400" y2="270" />
+          <line x1="400" y1="270" x2="430" y2="340" />
+          <line x1="400" y1="270" x2="540" y2="255" />
+          <line x1="430" y1="340" x2="540" y2="255" />
+          <line x1="540" y1="255" x2="590" y2="348" />
+        </g>
+
+        <line x1="400" y1="270" x2="397" y2="262" stroke="#1f2937" stroke-width="7" stroke-linecap="round" />
+        <ellipse cx="397" cy="258" rx="30" ry="9" fill="#1f2937" transform="rotate(-8 397 258)" />
+
+        <path d="M540 255 L552 232 Q560 223 572 228 Q582 231 586 239" fill="none" stroke="#1f2937" stroke-width="8" stroke-linecap="round" />
+
+        <g id="crank">
+          <line id="crankArm1" x1="430" y1="340" x2="458" y2="340" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+          <line id="crankArm2" x1="430" y1="340" x2="402" y2="340" stroke="#64748b" stroke-width="6" stroke-linecap="round" />
+          <circle cx="430" cy="340" r="9" fill="#64748b" />
+          <rect id="pedal1" x="448" y="336" width="20" height="8" rx="3" fill="#1f2937" />
+          <rect id="pedal2" x="392" y="336" width="20" height="8" rx="3" fill="#1f2937" />
+        </g>
+      </g>
+
+      <!-- 鹈鹕 -->
+      <g id="pelican">
+        <!-- 腿（在身体之后、车架之前绘制） -->
+        <path id="legBack" d="" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+        <path id="footBack" d="" fill="#ea580c" stroke="#c2410c" stroke-width="1.5" />
+        <path id="legFront" d="" fill="none" stroke="#fbbf24" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+        <path id="footFront" d="" fill="#f97316" stroke="#c2410c" stroke-width="1.5" />
+
+        <!-- 尾羽 -->
+        <path d="M342 224 C326 236 312 248 304 262 C326 262 350 252 368 236 Z" fill="#ffffff" stroke="#dbe4ee" stroke-width="2" />
+
+        <!-- 身体 -->
+        <ellipse cx="405" cy="205" rx="78" ry="48" fill="#ffffff" stroke="#dbe4ee" stroke-width="3" transform="rotate(-12 405 205)" />
+
+        <!-- 后翅 -->
+        <path d="M392 188 C420 196 442 214 452 234" fill="none" stroke="#e2e8f0" stroke-width="20" stroke-linecap="round" />
+        <path d="M392 188 C420 196 442 214 452 234" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" />
+
+        <!-- 脖子与头 -->
+        <path d="M438 200 C456 176 470 158 493 150 C512 144 528 152 534 166" fill="none" stroke="#dbe4ee" stroke-width="40" stroke-linecap="round" />
+        <path d="M438 200 C456 176 470 158 493 150 C512 144 528 152 534 166" fill="none" stroke="#ffffff" stroke-width="34" stroke-linecap="round" />
+        <circle cx="524" cy="161" r="25" fill="#ffffff" stroke="#dbe4ee" stroke-width="3" />
+
+        <!-- 眼睛 -->
+        <circle cx="532" cy="153" r="4.5" fill="#111827" />
+        <circle cx="533.5" cy="151.5" r="1.5" fill="#ffffff" />
+
+        <!-- 大嘴与喉囊 -->
+        <g id="beak">
+          <path d="M540 158 C570 150 610 152 638 166 C615 176 575 178 542 172 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2" stroke-linejoin="round" />
+          <path d="M541 171 C574 178 610 176 632 166 C626 196 590 210 558 192 C548 186 542 178 541 171 Z" fill="#fb923c" stroke="#d97706" stroke-width="2" stroke-linejoin="round" />
+          <path d="M544 172 C572 178 600 176 622 169" fill="none" stroke="#ea580c" stroke-width="2" opacity="0.7" />
+        </g>
+
+        <!-- 前翅（搭在车把上） -->
+        <path id="wingFrontOutline" d="M450 195 Q505 190 552 232" fill="none" stroke="#cbd5e1" stroke-width="27" stroke-linecap="round" />
+        <path id="wingFront" d="M450 195 Q505 190 552 232" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" />
+      </g>
+    </svg>
+
+    <footer>
+      小提示：点击画面或按 <kbd>空格</kbd> 也能暂停 / 继续；拖动速度滑块可以调节骑行快慢。
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const els = {
+        toggle: document.getElementById("toggleBtn"),
+        speed: document.getElementById("speedRange"),
+        speedValue: document.getElementById("speedValue"),
+        scene: document.getElementById("scene"),
+        wheelBack: document.getElementById("wheelBack"),
+        wheelFront: document.getElementById("wheelFront"),
+        crankArm1: document.getElementById("crankArm1"),
+        crankArm2: document.getElementById("crankArm2"),
+        pedal1: document.getElementById("pedal1"),
+        pedal2: document.getElementById("pedal2"),
+        legBack: document.getElementById("legBack"),
+        legFront: document.getElementById("legFront"),
+        footBack: document.getElementById("footBack"),
+        footFront: document.getElementById("footFront"),
+        wingFront: document.getElementById("wingFront"),
+        wingFrontOutline: document.getElementById("wingFrontOutline"),
+        beak: document.getElementById("beak"),
+        cloud1: document.getElementById("cloud1"),
+        cloud2: document.getElementById("cloud2"),
+        roadDash: document.getElementById("roadDash")
+      };
+
+      const state = {
+        running: true,
+        angle: 0,
+        speed: 1,
+        last: performance.now()
+      };
+
+      const CRANK = { x: 430, y: 340, r: 28 };
+      const HIP_BACK = { x: 398, y: 238 };
+      const HIP_FRONT = { x: 418, y: 236 };
+      const THIGH = 58;
+      const SHIN = 62;
+
+      function clamp(value, min, max) {
+        return Math.max(min, Math.min(max, value));
+      }
+
+      function setLine(line, a, b) {
+        line.setAttribute("x1", a.x.toFixed(1));
+        line.setAttribute("y1", a.y.toFixed(1));
+        line.setAttribute("x2", b.x.toFixed(1));
+        line.setAttribute("y2", b.y.toFixed(1));
+      }
+
+      function solveKnee(hip, foot) {
+        const dx = foot.x - hip.x;
+        const dy = foot.y - hip.y;
+        let d = Math.hypot(dx, dy);
+        const maxD = THIGH + SHIN - 0.5;
+        const minD = Math.abs(THIGH - SHIN) + 0.5;
+
+        let ux = dx;
+        let uy = dy;
+        if (d > maxD) {
+          ux = dx * maxD / d;
+          uy = dy * maxD / d;
+          d = maxD;
+        } else if (d < minD) {
+          ux = minD;
+          uy = 0;
+          d = minD;
+        }
+
+        const base = Math.atan2(uy, ux);
+        const cosA = (THIGH * THIGH + d * d - SHIN * SHIN) / (2 * THIGH * d);
+        const a = Math.acos(clamp(cosA, -1, 1));
+        const kneeAngle = base - a;
+
+        return {
+          x: hip.x + THIGH * Math.cos(kneeAngle),
+          y: hip.y + THIGH * Math.sin(kneeAngle)
+        };
+      }
+
+      function drawLeg(legPath, footPath, hip, foot) {
+        const knee = solveKnee(hip, foot);
+        legPath.setAttribute(
+          "d",
+          "M " + hip.x + " " + hip.y +
+          " L " + knee.x.toFixed(1) + " " + knee.y.toFixed(1) +
+          " L " + foot.x.toFixed(1) + " " + foot.y.toFixed(1)
+        );
+        footPath.setAttribute(
+          "d",
+          "M " + (foot.x - 10).toFixed(1) + " " + (foot.y - 3).toFixed(1) +
+          " L " + (foot.x + 12).toFixed(1) + " " + (foot.y - 3).toFixed(1) +
+          " L " + (foot.x + 6).toFixed(1) + " " + (foot.y + 7).toFixed(1) +
+          " L " + (foot.x - 6).toFixed(1) + " " + (foot.y + 7).toFixed(1) + " Z"
+        );
+      }
+
+      function wrapX(base, travel, width) {
+        return ((base - travel) % width + width) % width - 70;
+      }
+
+      function render() {
+        const angle = state.angle;
+        const deg = angle * 180 / Math.PI;
+
+        els.wheelBack.setAttribute("transform", "rotate(" + deg.toFixed(2) + " 310 348)");
+        els.wheelFront.setAttribute("transform", "rotate(" + deg.toFixed(2) + " 590 348)");
+
+        const pedalA = {
+          x: CRANK.x + CRANK.r * Math.cos(angle),
+          y: CRANK.y + CRANK.r * Math.sin(angle)
+        };
+        const pedalB = {
+          x: CRANK.x + CRANK.r * Math.cos(angle + Math.PI),
+          y: CRANK.y + CRANK.r * Math.sin(angle + Math.PI)
+        };
+
+        setLine(els.crankArm1, CRANK, pedalA);
+        setLine(els.crankArm2, CRANK, pedalB);
+        els.pedal1.setAttribute("x", (pedalA.x - 10).toFixed(1));
+        els.pedal1.setAttribute("y", (pedalA.y - 4).toFixed(1));
+        els.pedal2.setAttribute("x", (pedalB.x - 10).toFixed(1));
+        els.pedal2.setAttribute("y", (pedalB.y - 4).toFixed(1));
+
+        drawLeg(els.legBack, els.footBack, HIP_BACK, pedalB);
+        drawLeg(els.legFront, els.footFront, HIP_FRONT, pedalA);
+
+        const flap = Math.sin(angle * 2) * 6;
+        const wingPath = "M450 195 Q505 " + (190 + flap).toFixed(1) + " 552 232";
+        els.wingFront.setAttribute("d", wingPath);
+        els.wingFrontOutline.setAttribute("d", wingPath);
+
+        els.beak.setAttribute(
+          "transform",
+          "rotate(" + (Math.sin(angle * 1.5) * 2).toFixed(2) + " 540 166)"
+        );
+
+        els.cloud1.setAttribute("transform", "translate(" + wrapX(250, angle * 26, 1060).toFixed(1) + " 80)");
+        els.cloud2.setAttribute("transform", "translate(" + wrapX(690, angle * 16, 1060).toFixed(1) + " 124)");
+        els.roadDash.setAttribute("stroke-dashoffset", (-angle * 45).toFixed(1));
+      }
+
+      function loop(now) {
+        const dt = Math.min(now - state.last, 50);
+        state.last = now;
+        if (state.running) {
+          state.angle += dt * 0.0035 * state.speed;
+        }
+        render();
+        requestAnimationFrame(loop);
+      }
+
+      function toggleRide() {
+        state.running = !state.running;
+        els.toggle.textContent = state.running ? "暂停骑行" : "继续骑行";
+        els.toggle.setAttribute("aria-pressed", String(!state.running));
+      }
+
+      els.toggle.addEventListener("click", toggleRide);
+      els.scene.addEventListener("click", toggleRide);
+
+      els.speed.addEventListener("input", function (event) {
+        state.speed = Number(event.target.value);
+        els.speedValue.textContent = state.speed.toFixed(1) + "×";
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.code === "Space" && document.activeElement.tagName !== "INPUT") {
+          event.preventDefault();
+          toggleRide();
+        }
+      });
+
+      render();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
