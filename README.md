@@ -13,4 +13,4 @@
 
 ## 使用
 
-直接打开 ，或在 Pages 上访问：https://sadliu666.github.io/pelican-bicycle/
+直接打开 ``index.html``，或在 Pages 上访问：https://sadliu666.github.io/pelican-bicycle/
