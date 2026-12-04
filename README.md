@@ -1,4 +1,7 @@
-# 鹈鹕骑自行车
+> [![在线预览](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E9%A2%84%E8%A7%88-%E7%82%B9%E5%87%BB%E6%89%93%E5%BC%80-2563eb?style=for-the-badge)](https://sadliu666.github.io/pelican-bicycle/)
+>
+> 也可以直接复制这个地址到浏览器：<https://sadliu666.github.io/pelican-bicycle/>
+> 由 GitHub Pages 托管，代码 push 后自动更新，**不用下载任何文件**。# 鹈鹕骑自行车
 
 一个纯 SVG 绘制的 2D 动画网页：一只鹈鹕骑着自行车前进。
 
